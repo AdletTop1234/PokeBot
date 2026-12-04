@@ -141,6 +141,21 @@ class SpecialFormsCatalog:
             ),
         )
 
+    def find_special_form(self, name_or_identifier: str) -> PokemonSpecialForm | None:
+        query = " ".join(name_or_identifier.casefold().split())
+        return next(
+            (
+                form
+                for form in (*self.mega_forms, *self.gigantamax_forms)
+                if query
+                in {
+                    " ".join(form.display_name.casefold().split()),
+                    " ".join(form.pokemon_identifier.casefold().split()),
+                }
+            ),
+            None,
+        )
+
     @staticmethod
     def _species_for(
         forms: tuple[PokemonSpecialForm, ...],

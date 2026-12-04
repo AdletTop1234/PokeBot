@@ -57,6 +57,13 @@ def test_special_form_models_and_catalog_round_trip():
         catalog.gigantamax_forms,
     )
     assert restored.forms_for_species("pikachu") == ((), ())
+    assert restored.find_special_form("  Gigantamax Charizard ") == (
+        restored.gigantamax_forms[0]
+    )
+    assert restored.find_special_form("charizard-gmax") == (
+        restored.gigantamax_forms[0]
+    )
+    assert restored.find_special_form("not a form") is None
 
 
 def test_catalog_rejects_incomplete_form_entries():
@@ -99,6 +106,37 @@ def test_service_attaches_both_special_form_types_to_search_result(pokemon):
     ]
 
 
+def test_service_resolves_special_form_name_to_its_api_record(pokemon):
+    class FakeApi:
+        def __init__(self):
+            self.requested = []
+
+        async def get_pokemon(self, name_or_id):
+            self.requested.append(name_or_id)
+            return pokemon
+
+    pokemon.species_identifier = "charizard"
+    pokemon.image_url = "https://img/charizard-gmax.png"
+    pokemon.types = ["Fire", "Flying"]
+    pokemon.abilities = ["Blaze", "Solar Power"]
+    api = FakeApi()
+    catalog = _form_catalog()
+    service = PokemonService(api, catalog=catalog)
+
+    result = asyncio.run(service.find_pokemon(" Gigantamax Charizard "))
+
+    assert api.requested == ["charizard-gmax"]
+    assert result is pokemon
+    assert result.special_form == catalog.gigantamax_forms[0]
+    assert result.image_url == "https://img/charizard-gmax.png"
+    assert result.types == ["Fire", "Flying"]
+    assert result.abilities == ["Blaze", "Solar Power"]
+    assert [form.display_name for form in result.mega_forms] == [
+        "Mega Charizard X",
+        "Mega Charizard Y",
+    ]
+
+
 def test_service_lists_and_paginates_mega_and_gigantamax_species():
     class FakeApi:
         pass
@@ -112,9 +150,17 @@ def test_service_lists_and_paginates_mega_and_gigantamax_species():
 
     assert first_mega_page.species == (PokemonSpecies("absol", "Absol"),)
     assert (first_mega_page.page, first_mega_page.page_count) == (0, 2)
+    assert [form.display_name for form in first_mega_page.forms] == ["Mega Absol"]
     assert second_mega_page.species == (PokemonSpecies("charizard", "Charizard"),)
+    assert [form.display_name for form in second_mega_page.forms] == [
+        "Mega Charizard X",
+        "Mega Charizard Y",
+    ]
     assert last_mega_page.page == 1
     assert gigantamax_page.species == (PokemonSpecies("charizard", "Charizard"),)
+    assert [form.display_name for form in gigantamax_page.forms] == [
+        "Gigantamax Charizard"
+    ]
 
 
 def test_special_species_keyboard_has_correct_page_controls():
@@ -149,13 +195,33 @@ def test_pokemon_caption_shows_both_available_forms_and_missing_forms(pokemon):
     assert "Gigantamax Charizard" in caption
 
 
+def test_special_form_caption_uses_form_name_and_identifies_species_description(
+    pokemon,
+):
+    pokemon.special_form = _form_catalog().gigantamax_forms[0]
+
+    caption = build_pokemon_caption(pokemon)
+
+    assert "**Gigantamax Charizard**" in caption
+    assert "**Описание вида:**" in caption
+
+
 def test_special_species_page_shows_english_names_and_search_identifiers():
     page = PokemonService(api=object(), catalog=_form_catalog(), page_size=1).list_mega_species()
 
     text = build_special_species_page("mega", page)
 
     assert "Absol — search: absol" in text
+    assert "Mega Absol — search: absol-mega" in text
     assert "page 1/2" in text
+
+
+def test_gigantamax_list_includes_exact_search_identifier():
+    page = PokemonService(api=object(), catalog=_form_catalog()).list_gigantamax_species()
+
+    text = build_special_species_page("gmax", page)
+
+    assert "Gigantamax Charizard — search: charizard-gmax" in text
 
 
 def _make_csv(fieldnames, rows):

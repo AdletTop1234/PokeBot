@@ -1,7 +1,11 @@
 from dataclasses import dataclass, field
 from typing import Any
 
-from pokebot.models.special_forms import GigantamaxPokemon, MegaPokemon
+from pokebot.models.special_forms import (
+    GigantamaxPokemon,
+    MegaPokemon,
+    PokemonSpecialForm,
+)
 
 
 @dataclass(frozen=True)
@@ -27,6 +31,7 @@ class Pokemon:
     audio_url: str | None
     mega_forms: list[MegaPokemon] = field(default_factory=list)
     gigantamax_forms: list[GigantamaxPokemon] = field(default_factory=list)
+    special_form: PokemonSpecialForm | None = None
 
     @classmethod
     def from_api_data(

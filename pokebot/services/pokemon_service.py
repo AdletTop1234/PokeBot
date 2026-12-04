@@ -2,7 +2,12 @@ import random
 from dataclasses import dataclass
 
 from pokebot.api import PokeApiClient, PokeApiError
-from pokebot.models import Pokemon, PokemonSpecies, SpecialFormsCatalog
+from pokebot.models import (
+    Pokemon,
+    PokemonSpecies,
+    PokemonSpecialForm,
+    SpecialFormsCatalog,
+)
 
 
 class PokemonServiceError(Exception):
@@ -14,6 +19,7 @@ class SpeciesPage:
     species: tuple[PokemonSpecies, ...]
     page: int
     page_count: int
+    forms: tuple[PokemonSpecialForm, ...] = ()
 
 
 class PokemonService:
@@ -36,8 +42,12 @@ class PokemonService:
         self._page_size = page_size
 
     async def find_pokemon(self, name_or_id: str | int) -> Pokemon | None:
+        special_form = self._catalog.find_special_form(str(name_or_id))
+        api_identifier = (
+            special_form.pokemon_identifier if special_form else name_or_id
+        )
         try:
-            pokemon = await self._api.get_pokemon(name_or_id)
+            pokemon = await self._api.get_pokemon(api_identifier)
         except PokeApiError as exc:
             raise PokemonServiceError("Could not retrieve Pokémon data.") from exc
         if pokemon is not None:
@@ -46,6 +56,7 @@ class PokemonService:
             )
             pokemon.mega_forms = list(mega_forms)
             pokemon.gigantamax_forms = list(gigantamax_forms)
+            pokemon.special_form = special_form
         return pokemon
 
     async def random_pokemon(self) -> Pokemon | None:
@@ -53,10 +64,16 @@ class PokemonService:
         return await self.find_pokemon(pokemon_id)
 
     def list_mega_species(self, page: int = 0) -> SpeciesPage:
-        return self._paginate(self._catalog.species_for_mega(), page)
+        return self._paginate(
+            self._catalog.species_for_mega(), self._catalog.mega_forms, page
+        )
 
     def list_gigantamax_species(self, page: int = 0) -> SpeciesPage:
-        return self._paginate(self._catalog.species_for_gigantamax(), page)
+        return self._paginate(
+            self._catalog.species_for_gigantamax(),
+            self._catalog.gigantamax_forms,
+            page,
+        )
 
     async def download_cry(self, pokemon: Pokemon) -> bytes | None:
         if not pokemon.audio_url:
@@ -67,13 +84,23 @@ class PokemonService:
             raise PokemonServiceError("Could not retrieve the Pokémon cry.") from exc
 
     def _paginate(
-        self, species: tuple[PokemonSpecies, ...], requested_page: int
+        self,
+        species: tuple[PokemonSpecies, ...],
+        forms: tuple[PokemonSpecialForm, ...],
+        requested_page: int,
     ) -> SpeciesPage:
         page_count = max(1, (len(species) + self._page_size - 1) // self._page_size)
         page = min(max(requested_page, 0), page_count - 1)
         start = page * self._page_size
+        page_species = species[start : start + self._page_size]
+        species_identifiers = {item.identifier for item in page_species}
         return SpeciesPage(
-            species=species[start : start + self._page_size],
+            species=page_species,
             page=page,
             page_count=page_count,
+            forms=tuple(
+                form
+                for form in forms
+                if form.species_identifier in species_identifiers
+            ),
         )

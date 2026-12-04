@@ -85,6 +85,12 @@ Commit the refreshed JSON with your code so a fresh clone can use the lists
 without running the updater. Updating the catalog does not require a Telegram
 token.
 
+The lists show each special form's English name and PokéAPI identifier. Either
+can be entered in chat (for example, `Gigantamax Charizard` or
+`charizard-gmax`) to load that form's artwork, types and abilities. PokéAPI
+provides the species description rather than a separate prose description for
+each special form, so the card labels that text as the species description.
+
 ## Project structure
 
 ```text

@@ -33,13 +33,18 @@ def create_router(service: PokemonService, bot: Bot, max_pokemon_id: int) -> Rou
             return
 
         await bot.send_chat_action(message.chat.id, "upload_photo")
+        keyboard = (
+            pokemon_keyboard(
+                pokemon.id, bool(pokemon.audio_url), max_pokemon_id
+            )
+            if pokemon.special_form is None
+            else None
+        )
         await message.answer_photo(
             photo=pokemon.image_url,
             caption=build_pokemon_caption(pokemon),
             parse_mode="Markdown",
-            reply_markup=pokemon_keyboard(
-                pokemon.id, bool(pokemon.audio_url), max_pokemon_id
-            ),
+            reply_markup=keyboard,
         )
 
     def get_species_page(category: Literal["mega", "gmax"], page: int) -> SpeciesPage:

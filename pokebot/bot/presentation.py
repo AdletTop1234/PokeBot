@@ -18,11 +18,19 @@ def build_pokemon_caption(pokemon: Pokemon) -> str:
         if pokemon.is_legendary
         else pokemon.description
     )
+    display_name = (
+        pokemon.special_form.display_name
+        if pokemon.special_form
+        else pokemon.name
+    )
+    description_label = (
+        "Описание вида" if pokemon.special_form else "Описание"
+    )
     mega_text = _format_forms(pokemon.mega_forms)
     gigantamax_text = _format_forms(pokemon.gigantamax_forms)
 
     return (
-        f"👾 **{pokemon.name}** (ID: {pokemon.id})\n"
+        f"👾 **{display_name}** (ID: {pokemon.id})\n"
         f"🌪 **Тип:** {types_text}\n"
         f"📏 **Рост:** {pokemon.height} м | ⚖️ **Вес:** {pokemon.weight} кг\n"
         f"🏠 **Обитание:** {pokemon.habitat}\n\n"
@@ -30,7 +38,7 @@ def build_pokemon_caption(pokemon: Pokemon) -> str:
         f"✨ **Mega Evolution**\n{mega_text}\n\n"
         f"🌀 **Gigantamax**\n{gigantamax_text}\n\n"
         f"🧬 **Цепочка эволюции:**\n{evolution_text}\n\n"
-        f"📖 _{description}_"
+        f"📖 **{description_label}:** _{description}_"
     )
 
 
@@ -43,10 +51,15 @@ def _format_forms(forms: Sequence[PokemonSpecialForm]) -> str:
 def build_special_species_page(category: str, page: SpeciesPage) -> str:
     title = "Mega Evolution" if category == "mega" else "Gigantamax"
     if page.species:
-        names = "\n".join(
-            f"• {species.name} — search: {species.identifier}"
-            for species in page.species
-        )
+        lines = []
+        for species in page.species:
+            lines.append(f"• {species.name} — search: {species.identifier}")
+            lines.extend(
+                f"  ↳ {form.display_name} — search: {form.pokemon_identifier}"
+                for form in page.forms
+                if form.species_identifier == species.identifier
+            )
+        names = "\n".join(lines)
     else:
         names = "No Pokémon species found."
     return (
