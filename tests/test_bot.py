@@ -69,8 +69,8 @@ def test_main_menu_and_pokemon_caption(pokemon):
     assert menu.keyboard[0][0].text == "🎲 Случайный покемон"
     assert "PIKACHU" in caption
     assert "Electric" in caption
+    assert "Рост" in caption and "Вес" in caption
     assert "Pichu (Electric)" in caption
-    assert "Sp.Atk" in caption
 
 
 def test_router_registers_message_and_callback_handlers():

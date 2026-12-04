@@ -9,7 +9,6 @@ def test_pokemon_parses_api_fields(pokemon):
     assert pokemon.height == 0.4
     assert pokemon.weight == 6.0
     assert pokemon.abilities == ["Static", "Lightning Rod (Скрытая)"]
-    assert pokemon.stats == {"Sp.Atk": 50, "Speed": 90}
     assert pokemon.description == "Stores energy in its cheeks."
     assert pokemon.audio_url == "https://audio/pikachu.ogg"
     assert pokemon.evolution_chain == [EvolutionStage("Pichu", ["electric"])]
@@ -18,7 +17,6 @@ def test_pokemon_parses_api_fields(pokemon):
 def test_missing_optional_api_fields_have_safe_defaults(basic_data, species_data):
     basic_data.pop("sprites")
     basic_data.pop("cries")
-    basic_data.pop("base_experience")
     species_data["habitat"] = None
     species_data["flavor_text_entries"] = []
 
@@ -26,7 +24,6 @@ def test_missing_optional_api_fields_have_safe_defaults(basic_data, species_data
 
     assert pokemon.image_url is None
     assert pokemon.audio_url is None
-    assert pokemon.base_exp == "Unknown"
     assert pokemon.habitat == "Unknown"
     assert pokemon.description == "Description is not found"
 

@@ -20,9 +20,7 @@ class Pokemon:
     types: list[str]
     height: float
     weight: float
-    base_exp: int | str
     abilities: list[str]
-    stats: dict[str, int]
     audio_url: str | None
 
     @classmethod
@@ -51,17 +49,6 @@ class Pokemon:
                 ability += " (Скрытая)"
             abilities.append(ability)
 
-        stats = {}
-        for stat_info in basic_data.get("stats", []):
-            name = stat_info["stat"]["name"]
-            if name == "special-attack":
-                name = "Sp.Atk"
-            elif name == "special-defense":
-                name = "Sp.Def"
-            else:
-                name = name.capitalize()
-            stats[name] = stat_info["base_stat"]
-
         pokemon_type = LegendaryPokemon if species_data.get("is_legendary", False) else cls
         pokemon = pokemon_type(
             id=basic_data["id"],
@@ -82,9 +69,7 @@ class Pokemon:
             ],
             height=basic_data.get("height", 0) / 10,
             weight=basic_data.get("weight", 0) / 10,
-            base_exp=basic_data.get("base_experience", "Unknown"),
             abilities=abilities,
-            stats=stats,
             audio_url=basic_data.get("cries", {}).get("latest")
             or basic_data.get("cries", {}).get("legacy"),
         )
