@@ -9,8 +9,8 @@ from aiogram.types import (
 def main_menu() -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text="🎲 Случайный покемон")],
-            [KeyboardButton(text="🔍 Как пользоваться ботом?")],
+            [KeyboardButton(text="🎲 Random Pokémon")],
+            [KeyboardButton(text="🔍 How to use the bot?")],
             [KeyboardButton(text="✨ Mega Evolution")],
             [KeyboardButton(text="🌀 Gigantamax")],
         ],
@@ -29,16 +29,16 @@ def pokemon_keyboard(
     if has_audio:
         rows.append(
             [InlineKeyboardButton(
-                text="🔊 Слушать голос", callback_data=f"cry:{current_id}"
+                text="🔊 Listen to cry", callback_data=f"cry:{current_id}"
             )]
         )
     rows.append(
         [
             InlineKeyboardButton(
-                text="⬅️ Пред.", callback_data=f"poke:{previous_id}"
+                text="⬅️ Previous", callback_data=f"poke:{previous_id}"
             ),
             InlineKeyboardButton(
-                text="След. ➡️", callback_data=f"poke:{next_id}"
+                text="Next ➡️", callback_data=f"poke:{next_id}"
             ),
         ]
     )
@@ -52,13 +52,13 @@ def special_species_keyboard(
     if page > 0:
         buttons.append(
             InlineKeyboardButton(
-                text="⬅️ Назад", callback_data=f"forms:{category}:{page - 1}"
+                text="⬅️ Previous", callback_data=f"forms:{category}:{page - 1}"
             )
         )
     if page + 1 < page_count:
         buttons.append(
             InlineKeyboardButton(
-                text="Вперёд ➡️", callback_data=f"forms:{category}:{page + 1}"
+                text="Next ➡️", callback_data=f"forms:{category}:{page + 1}"
             )
         )
     if not buttons:

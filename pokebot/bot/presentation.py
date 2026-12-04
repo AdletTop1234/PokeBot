@@ -12,7 +12,7 @@ def build_pokemon_caption(pokemon: Pokemon) -> str:
         f"• {stage.name} ({', '.join(stage.types).title()})"
         for stage in pokemon.evolution_chain
     ]
-    evolution_text = "\n⬇️\n".join(evolution_lines) or "Нет эволюции"
+    evolution_text = "\n⬇️\n".join(evolution_lines) or "No evolution chain available"
     description = (
         pokemon.display_description
         if pokemon.is_legendary
@@ -24,20 +24,20 @@ def build_pokemon_caption(pokemon: Pokemon) -> str:
         else pokemon.name
     )
     description_label = (
-        "Описание вида" if pokemon.special_form else "Описание"
+        "Description" if pokemon.special_form else "Description"
     )
     mega_text = _format_forms(pokemon.mega_forms)
     gigantamax_text = _format_forms(pokemon.gigantamax_forms)
 
     return (
         f"👾 **{display_name}** (ID: {pokemon.id})\n"
-        f"🌪 **Тип:** {types_text}\n"
-        f"📏 **Рост:** {pokemon.height} м | ⚖️ **Вес:** {pokemon.weight} кг\n"
-        f"🏠 **Обитание:** {pokemon.habitat}\n\n"
-        f"💪 **Способности:** {abilities_text}\n\n"
+        f"🌪 **Type:** {types_text}\n"
+        f"📏 **Height:** {pokemon.height} m | ⚖️ **Weight:** {pokemon.weight} kg\n"
+        f"🏠 **Habitat:** {pokemon.habitat}\n\n"
+        f"💪 **Abilities:** {abilities_text}\n\n"
         f"✨ **Mega Evolution**\n{mega_text}\n\n"
         f"🌀 **Gigantamax**\n{gigantamax_text}\n\n"
-        f"🧬 **Цепочка эволюции:**\n{evolution_text}\n\n"
+        f"🧬 **Evolution Chain:**\n{evolution_text}\n\n"
         f"📖 **{description_label}:** _{description}_"
     )
 
