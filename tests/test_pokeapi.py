@@ -80,6 +80,56 @@ def test_unknown_pokemon_returns_none():
     assert asyncio.run(run()) is None
 
 
+def test_pokemon_without_species_relation_uses_basic_data(basic_data):
+    basic_data.pop("species")
+    requests = []
+
+    def handler(request):
+        requests.append(str(request.url))
+        return httpx.Response(200, json=basic_data, request=request)
+
+    api, http_client = make_client(handler)
+
+    async def run():
+        try:
+            return await api.get_pokemon("pikachu")
+        finally:
+            await http_client.aclose()
+
+    pokemon = asyncio.run(run())
+
+    assert pokemon.species_identifier == "pikachu"
+    assert pokemon.description == "Description is not found"
+    assert pokemon.habitat == "Unknown"
+    assert pokemon.evolution_chain == []
+    assert requests == [f"{BASE_URL}pokemon/pikachu"]
+
+
+def test_missing_species_resource_uses_basic_data(basic_data):
+    requests = []
+
+    def handler(request):
+        requests.append(str(request.url))
+        if str(request.url) == f"{BASE_URL}pokemon/pikachu":
+            return httpx.Response(200, json=basic_data, request=request)
+        return httpx.Response(404, request=request)
+
+    api, http_client = make_client(handler)
+
+    async def run():
+        try:
+            return await api.get_pokemon("pikachu")
+        finally:
+            await http_client.aclose()
+
+    pokemon = asyncio.run(run())
+
+    assert pokemon.species_identifier == "pikachu"
+    assert pokemon.description == "Description is not found"
+    assert pokemon.evolution_chain == []
+    assert len(requests) == 2
+
+
 @pytest.mark.parametrize(
     "handler",
     [

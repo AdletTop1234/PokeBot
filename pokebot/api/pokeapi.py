@@ -43,13 +43,37 @@ class PokeApiClient:
             return None
 
         try:
-            species_data = await self._get_json(basic_data["species"]["url"])
-            evolution_data = await self._get_json(
-                species_data["evolution_chain"]["url"]
+            species_data: dict[str, Any] = {}
+            evolution_chain: list[EvolutionStage] = []
+            species_reference = basic_data.get("species")
+            species_url = (
+                species_reference.get("url")
+                if isinstance(species_reference, dict)
+                else None
             )
-            evolution_chain = await self._load_evolution_chain(
-                evolution_data["chain"]
-            )
+            if isinstance(species_url, str) and species_url:
+                loaded_species = await self._get_json(
+                    species_url, allow_not_found=True
+                )
+                if loaded_species is not None:
+                    species_data = loaded_species
+                    evolution_reference = species_data.get("evolution_chain")
+                    evolution_url = (
+                        evolution_reference.get("url")
+                        if isinstance(evolution_reference, dict)
+                        else None
+                    )
+                    if isinstance(evolution_url, str) and evolution_url:
+                        evolution_data = await self._get_json(
+                            evolution_url, allow_not_found=True
+                        )
+                        if (
+                            evolution_data is not None
+                            and isinstance(evolution_data.get("chain"), dict)
+                        ):
+                            evolution_chain = await self._load_evolution_chain(
+                                evolution_data["chain"]
+                            )
             return Pokemon.from_api_data(basic_data, species_data, evolution_chain)
         except (KeyError, TypeError, ValueError) as exc:
             raise PokeApiError("PokéAPI returned an invalid Pokémon response.") from exc

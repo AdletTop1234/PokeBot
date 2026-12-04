@@ -67,7 +67,9 @@ def test_main_menu_and_pokemon_caption(pokemon):
     menu = main_menu()
     caption = build_pokemon_caption(pokemon)
 
-    assert menu.keyboard[0][0].text == "🎲 Случайный покемон"
+    assert menu.keyboard[0][0].text == "🎲 Random Pokémon"
+    assert menu.keyboard[2][0].text == "✨ Mega Evolution"
+    assert menu.keyboard[3][0].text == "🌀 Gigantamax"
     assert "PIKACHU" in caption
     assert "Electric" in caption
     assert "Height" in caption and "Weight" in caption

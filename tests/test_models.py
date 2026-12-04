@@ -9,7 +9,7 @@ def test_pokemon_parses_api_fields(pokemon):
     assert pokemon.types == ["Electric"]
     assert pokemon.height == 0.4
     assert pokemon.weight == 6.0
-    assert pokemon.abilities == ["Static", "Lightning Rod (Скрытая)"]
+    assert pokemon.abilities == ["Static", "Lightning Rod (Hidden)"]
     assert pokemon.description == "Stores energy in its cheeks."
     assert pokemon.audio_url == "https://audio/pikachu.ogg"
     assert pokemon.evolution_chain == [EvolutionStage("Pichu", ["electric"])]

@@ -62,7 +62,7 @@ class Pokemon:
         for ability_info in basic_data.get("abilities", []):
             ability = ability_info["ability"]["name"].replace("-", " ").title()
             if ability_info.get("is_hidden"):
-                ability += " (Скрытая)"
+                ability += " (Hidden)"
             abilities.append(ability)
 
         pokemon_type = LegendaryPokemon if species_data.get("is_legendary", False) else cls

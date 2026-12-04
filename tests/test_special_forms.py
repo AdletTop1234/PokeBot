@@ -203,7 +203,7 @@ def test_special_form_caption_uses_form_name_and_identifies_species_description(
     caption = build_pokemon_caption(pokemon)
 
     assert "**Gigantamax Charizard**" in caption
-    assert "**Описание вида:**" in caption
+    assert "**Species description:**" in caption
 
 
 def test_special_species_page_shows_english_names_and_search_identifiers():

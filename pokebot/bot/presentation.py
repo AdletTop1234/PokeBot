@@ -24,7 +24,7 @@ def build_pokemon_caption(pokemon: Pokemon) -> str:
         else pokemon.name
     )
     description_label = (
-        "Description" if pokemon.special_form else "Description"
+        "Species description" if pokemon.special_form else "Description"
     )
     mega_text = _format_forms(pokemon.mega_forms)
     gigantamax_text = _format_forms(pokemon.gigantamax_forms)
