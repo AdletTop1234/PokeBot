@@ -1,39 +1,96 @@
-# ⚡ PokéBot — Telegram Pokémon Encyclopedia
+# PokéBot
 
-A Telegram bot built with **aiogram 3** that acts as a comprehensive digital Pokédex. Users can search for individual Pokémon by name or ID, view detailed statistics and evolutionary chains, flip through the Pokédex via inline buttons, and even listen to original Pokémon cries!
+A Telegram Pokédex bot built with Python, aiogram and PokéAPI. Users can search
+for Pokémon by English name or Pokédex ID, browse previous/next entries, see
+stats, types and evolution chains, request a random Pokémon, and listen to
+available Pokémon cries.
 
-This project was developed as a practical assignment/student project to demonstrate asynchronous programming in Python, REST API integration, and Telegram Bot API handling.
+## Requirements
 
----
+- Python 3.10 or newer
+- A Telegram bot token from [@BotFather](https://t.me/BotFather)
 
-## 🚀 Features
+## Installation
 
-*   🔍 **Flexible Search:** Find any Pokémon by typing its English name (e.g., `Pikachu`) or Pokédex ID (e.g., `133`).
-*   🎲 **Randomizer:** Discover unexpected Pokémon with a single click using the "Random Pokémon" button.
-*   📊 **Visualized Stats:** View beautiful, dynamically adjusted in-app progress bars (`🟩🟩⬜⬜`) representing base stats (HP, Attack, Speed, etc.).
-*   🧬 **Evolutionary Chains:** Asynchronously fetches and compiles full evolution trees, including names and corresponding elemental types.
-*   🔊 **Audio Cries:** Streams and delivers original high-quality audio recordings (`.ogg` voice messages) of Pokémon cries directly into the chat via external API streaming.
-*   🖼 **Interactive Navigation:** Smoothly browse forward or backward using reactive inline buttons without cluttering chat history.
-*   👑 **Legendary Highlights:** Distinctive visual badges and descriptions for Mythical and Legendary Pokémon using Object-Oriented Polymorphism.
+From the project directory, create and activate a virtual environment:
 
----
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-## 🛠 Tech Stack & Architecture
+Install the application and test dependencies:
 
-*   **Language:** Python 3.10+
-*   **Framework:** `aiogram 3.x` (Asynchronous Telegram Bot API wrapper)
-*   **Networking:** `httpx` (Async HTTP requests for high concurrency performance)
-*   **External API:** [PokéAPI](https://pokeapi.co/)
-*   **Data Models:** OOP implementation mapping JSON structures to clean Python objects with built-in inheritance for special instances (`LegendaryPokemon`).
+```powershell
+py -3 -m pip install -e ".[dev]"
+```
 
----
+## Configuration
 
-## 📁 Project Structure
+The Telegram bot token is read **only** from `settings.json` in the project
+directory:
+
+```json
+{
+  "token": "YOUR_TELEGRAM_BOT_TOKEN"
+}
+```
+
+`settings.json` is ignored by Git and should not be committed. The
+`TELEGRAM_BOT_TOKEN` environment variable and `.env` do not set or override
+the bot token.
+
+Optional settings (`POKEAPI_BASE_URL`, `MAX_POKEMON_ID`, and `HTTP_TIMEOUT`)
+can be supplied through environment variables or `.env`; their defaults are
+shown in `.env.example`.
+
+## Run
+
+Run from the project directory with a token configured as described above:
+
+```powershell
+py -3 main.py
+```
+
+The terminal should show `INFO:aiogram.dispatcher:Start polling` once the bot
+connects. Press **Ctrl+C** to stop it; aiogram logs `Polling stopped` on a
+graceful shutdown. If startup reports a configuration error, check that
+`settings.json` exists in the project directory and has a non-empty `token`
+string.
+
+## Test
+
+Run the complete offline test suite with:
+
+```powershell
+py -3 -m pytest
+```
+
+Tests use mocked HTTP transports and do not need a Telegram token or internet
+access.
+
+## Project structure
 
 ```text
-├── main.py             # Bot initialization, routers, and event handlers
-├── api_client.py       # Asynchronous PokéAPI client handling complex data fetching
-├── model/
-│   └── pokemon.py      # OOP Models (Pokemon and LegendaryPokemon classes)
-├── settings.json       # Configuration file (Tokens and configuration settings)
-└── README.md           # Project documentation
+.
+├── main.py                    # Application entry point
+├── pokebot/
+│   ├── config.py              # Token from settings.json; optional env settings
+│   ├── api/pokeapi.py         # PokéAPI and cry HTTP requests
+│   ├── models/pokemon.py      # Pokémon and evolution data models
+│   ├── services/
+│   │   └── pokemon_service.py # Search, random selection and cry use cases
+│   └── bot/
+│       ├── app.py             # Dependency wiring and polling lifecycle
+│       ├── handlers.py        # Telegram commands, messages and callbacks
+│       ├── keyboards.py       # Reply and inline keyboards
+│       └── presentation.py    # Telegram Pokémon caption formatting
+├── tests/                     # Offline unit tests
+├── .env.example               # Optional non-secret settings template
+├── settings.json              # Local-only token configuration (not committed)
+└── pyproject.toml             # Dependencies and pytest configuration
+```
+
+The bot layer depends on services, services use the API client and models, and
+the API layer contains all external HTTP communication. Services and models do
+not depend on Telegram.
