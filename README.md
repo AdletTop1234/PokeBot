@@ -2,8 +2,8 @@
 
 A Telegram Pokédex bot built with Python, aiogram and PokéAPI. Users can search
 for Pokémon by English name or Pokédex ID, browse previous/next entries, see
-stats, types and evolution chains, request a random Pokémon, and listen to
-available Pokémon cries.
+height, weight, types and evolution chains, request a random Pokémon, listen to
+available Pokémon cries, and check Mega Evolution and Gigantamax forms.
 
 ## Requirements
 
@@ -69,6 +69,22 @@ py -3 -m pytest
 Tests use mocked HTTP transports and do not need a Telegram token or internet
 access.
 
+## Mega Evolution and Gigantamax catalog
+
+The bot reads a bundled local snapshot of official PokéAPI form data. It does
+not download catalog data on every launch. To refresh the snapshot when you
+want, run:
+
+```powershell
+py -3 -m pokebot.update_special_forms
+```
+
+The command downloads the official CSV files, validates the English names and
+species links, then atomically replaces `pokebot/data/special_forms.json`.
+Commit the refreshed JSON with your code so a fresh clone can use the lists
+without running the updater. Updating the catalog does not require a Telegram
+token.
+
 ## Project structure
 
 ```text
@@ -76,15 +92,22 @@ access.
 ├── main.py                    # Application entry point
 ├── pokebot/
 │   ├── config.py              # Token from settings.json; optional env settings
-│   ├── api/pokeapi.py         # PokéAPI and cry HTTP requests
-│   ├── models/pokemon.py      # Pokémon and evolution data models
+│   ├── api/
+│   │   ├── pokeapi.py         # Pokémon and cry HTTP requests
+│   │   └── form_catalog.py    # Downloads and parses official PokéAPI CSV data
+│   ├── models/
+│   │   ├── pokemon.py         # Pokémon and evolution data models
+│   │   └── special_forms.py   # Mega/Gigantamax models and catalog snapshot
 │   ├── services/
-│   │   └── pokemon_service.py # Search, random selection and cry use cases
-│   └── bot/
+│   │   └── pokemon_service.py # Search, forms, lists, pagination and cry use cases
+│   ├── bot/
 │       ├── app.py             # Dependency wiring and polling lifecycle
 │       ├── handlers.py        # Telegram commands, messages and callbacks
 │       ├── keyboards.py       # Reply and inline keyboards
 │       └── presentation.py    # Telegram Pokémon caption formatting
+│   ├── data/
+│   │   └── special_forms.json # Bundled special-form catalog snapshot
+│   └── update_special_forms.py # Manual catalog refresh command
 ├── tests/                     # Offline unit tests
 ├── .env.example               # Optional non-secret settings template
 ├── settings.json              # Local-only token configuration (not committed)

@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "source": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/",
+  "generated_at": "2026-12-04T16:53:03.876715+00:00",
+  "mega_forms": [
+    {
+      "species_identifier": "abomasnow",
+      "species_name": "Abomasnow",
+      "pokemon_identifier": "abomasnow-mega",
+      "display_name": "Mega Abomasnow"
+    },
+    {
+      "species_identifier": "absol",
+      "species_name": "Absol",
+      "pokemon_identifier": "absol-mega",
+      "display_name": "Mega Absol"
+    },
+    {
+      "species_identifier": "absol",
+      "species_name": "Absol",
+      "pokemon_identifier": "absol-mega-z",
+      "display_name": "Mega Absol Z"
+    },
+    {
+      "species_identifier": "aerodactyl",
+      "species_name": "Aerodactyl",
+      "pokemon_identifier": "aerodactyl-mega",
+      "display_name": "Mega Aerodactyl"
+    },
+    {
+      "species_identifier": "aggron",
+      "species_name": "Aggron",
+      "pokemon_identifier": "aggron-mega",
+      "display_name": "Mega Aggron"
+    },
+    {
+      "species_identifier": "alakazam",
+      "species_name": "Alakazam",
+      "pokemon_identifier": "alakazam-mega",
+      "display_name": "Mega Alakazam"
+    },
+    {
+      "species_identifier": "altaria",
+      "species_name": "Altaria",
+      "pokemon_identifier": "altaria-mega",
+      "display_name": "Mega Altaria"
+    },
+    {
+      "species_identifier": "ampharos",
+      "species_name": "Ampharos",
+      "pokemon_identifier": "ampharos-mega",
+      "display_name": "Mega Ampharos"
+    },
+    {
+      "species_identifier": "audino",
+      "species_name": "Audino",
+      "pokemon_identifier": "audino-mega",
+      "display_name": "Mega Audino"
+    },
+    {
+      "species_identifier": "banette",
+      "species_name": "Banette",
+      "pokemon_identifier": "banette-mega",
+      "display_name": "Mega Banette"
+    },
+    {
+      "species_identifier": "barbaracle",
+      "species_name": "Barbaracle",
+      "pokemon_identifier": "barbaracle-mega",
+      "display_name": "Mega Barbaracle"
+    },
+    {
+      "species_identifier": "baxcalibur",
+      "species_name": "Baxcalibur",
+      "pokemon_identifier": "baxcalibur-mega",
+      "display_name": "Mega Baxcalibur"
+    },
+    {
+      "species_identifier": "beedrill",
+      "species_name": "Beedrill",
+      "pokemon_identifier": "beedrill-mega",
+      "display_name": "Mega Beedrill"
+    },
+    {
+      "species_identifier": "blastoise",
+      "species_name": "Blastoise",
+      "pokemon_identifier": "blastoise-mega",
+      "display_name": "Mega Blastoise"
+    },
+    {
+      "species_identifier": "blaziken",
+      "species_name": "Blaziken",
+      "pokemon_identifier": "blaziken-mega",
+      "display_name": "Mega Blaziken"
+    },
+    {
+      "species_identifier": "camerupt",
+      "species_name": "Camerupt",
+      "pokemon_identifier": "camerupt-mega",
+      "display_name": "Mega Camerupt"
+    },
+    {
+      "species_identifier": "chandelure",
+      "species_name": "Chandelure",
+      "pokemon_identifier": "chandelure-mega",
+      "display_name": "Mega Chandelure"
+    },
+    {
+      "species_identifier": "charizard",
+      "species_name": "Charizard",
+      "pokemon_identifier": "charizard-mega-x",
+      "display_name": "Mega Charizard X"
+    },
+    {
+      "species_identifier": "charizard",
+      "species_name": "Charizard",
+      "pokemon_identifier": "charizard-mega-y",
+      "display_name": "Mega Charizard Y"
+    },
+    {
+      "species_identifier": "chesnaught",
+      "species_name": "Chesnaught",
+      "pokemon_identifier": "chesnaught-mega",
+      "display_name": "Mega Chesnaught"
+    },
+    {
+      "species_identifier": "chimecho",
+      "species_name": "Chimecho",
+      "pokemon_identifier": "chimecho-mega",
+      "display_name": "Mega Chimecho"
+    },
+    {
+      "species_identifier": "clefable",
+      "species_name": "Clefable",
+      "pokemon_identifier": "clefable-mega",
+      "display_name": "Mega Clefable"
+    },
+    {
+      "species_identifier": "crabominable",
+      "species_name": "Crabominable",
+      "pokemon_identifier": "crabominable-mega",
+      "display_name": "Mega Crabominable"
+    },
+    {
+      "species_identifier": "darkrai",
+      "species_name": "Darkrai",
+      "pokemon_identifier": "darkrai-mega",
+      "display_name": "Mega Darkrai"
+    },
+    {
+      "species_identifier": "delphox",
+      "species_name": "Delphox",
+      "pokemon_identifier": "delphox-mega",
+      "display_name": "Mega Delphox"
+    },
+    {
+      "species_identifier": "diancie",
+      "species_name": "Diancie",
+      "pokemon_identifier": "diancie-mega",
+      "display_name": "Mega Diancie"
+    },
+    {
+      "species_identifier": "dragalge",
+      "species_name": "Dragalge",
+      "pokemon_identifier": "dragalge-mega",
+      "display_name": "Mega Dragalge"
+    },
+    {
+      "species_identifier": "dragonite",
+      "species_name": "Dragonite",
+      "pokemon_identifier": "dragonite-mega",
+      "display_name": "Mega Dragonite"
+    },
+    {
+      "species_identifier": "drampa",
+      "species_name": "Drampa",
+      "pokemon_identifier": "drampa-mega",
+      "display_name": "Mega Drampa"
+    },
+    {
+      "species_identifier": "eelektross",
+      "species_name": "Eelektross",
+      "pokemon_identifier": "eelektross-mega",
+      "display_name": "Mega Eelektross"
+    },
+    {
+      "species_identifier": "emboar",
+      "species_name": "Emboar",
+      "pokemon_identifier": "emboar-mega",
+      "display_name": "Mega Emboar"
+    },
+    {
+      "species_identifier": "excadrill",
+      "species_name": "Excadrill",
+      "pokemon_identifier": "excadrill-mega",
+      "display_name": "Mega Excadrill"
+    },
+    {
+      "species_identifier": "falinks",
+      "species_name": "Falinks",
+      "pokemon_identifier": "falinks-mega",
+      "display_name": "Mega Falinks"
+    },
+    {
+      "species_identifier": "feraligatr",
+      "species_name": "Feraligatr",
+      "pokemon_identifier": "feraligatr-mega",
+      "display_name": "Mega Feraligatr"
+    },
+    {
+      "species_identifier": "floette",
+      "species_name": "Floette",
+      "pokemon_identifier": "floette-mega",
+      "display_name": "Mega Floette"
+    },
+    {
+      "species_identifier": "froslass",
+      "species_name": "Froslass",
+      "pokemon_identifier": "froslass-mega",
+      "display_name": "Mega Froslass"
+    },
+    {
+      "species_identifier": "gallade",
+      "species_name": "Gallade",
+      "pokemon_identifier": "gallade-mega",
+      "display_name": "Mega Gallade"
+    },
+    {
+      "species_identifier": "garchomp",
+      "species_name": "Garchomp",
+      "pokemon_identifier": "garchomp-mega",
+      "display_name": "Mega Garchomp"
+    },
+    {
+      "species_identifier": "garchomp",
+      "species_name": "Garchomp",
+      "pokemon_identifier": "garchomp-mega-z",
+      "display_name": "Mega Garchomp Z"
+    },
+    {
+      "species_identifier": "gardevoir",
+      "species_name": "Gardevoir",
+      "pokemon_identifier": "gardevoir-mega",
+      "display_name": "Mega Gardevoir"
+    },
+    {
+      "species_identifier": "gengar",
+      "species_name": "Gengar",
+      "pokemon_identifier": "gengar-mega",
+      "display_name": "Mega Gengar"
+    },
+    {
+      "species_identifier": "glalie",
+      "species_name": "Glalie",
+      "pokemon_identifier": "glalie-mega",
+      "display_name": "Mega Glalie"
+    },
+    {
+      "species_identifier": "glimmora",
+      "species_name": "Glimmora",
+      "pokemon_identifier": "glimmora-mega",
+      "display_name": "Mega Glimmora"
+    },
+    {
+      "species_identifier": "golisopod",
+      "species_name": "Golisopod",
+      "pokemon_identifier": "golisopod-mega",
+      "display_name": "Mega Golisopod"
+    },
+    {
+      "species_identifier": "golurk",
+      "species_name": "Golurk",
+      "pokemon_identifier": "golurk-mega",
+      "display_name": "Mega Golurk"
+    },
+    {
+      "species_identifier": "greninja",
+      "species_name": "Greninja",
+      "pokemon_identifier": "greninja-mega",
+      "display_name": "Mega Greninja"
+    },
+    {
+      "species_identifier": "gyarados",
+      "species_name": "Gyarados",
+      "pokemon_identifier": "gyarados-mega",
+      "display_name": "Mega Gyarados"
+    },
+    {
+      "species_identifier": "hawlucha",
+      "species_name": "Hawlucha",
+      "pokemon_identifier": "hawlucha-mega",
+      "display_name": "Mega Hawlucha"
+    },
+    {
+      "species_identifier": "heatran",
+      "species_name": "Heatran",
+      "pokemon_identifier": "heatran-mega",
+      "display_name": "Mega Heatran"
+    },
+    {
+      "species_identifier": "heracross",
+      "species_name": "Heracross",
+      "pokemon_identifier": "heracross-mega",
+      "display_name": "Mega Heracross"
+    },
+    {
+      "species_identifier": "houndoom",
+      "species_name": "Houndoom",
+      "pokemon_identifier": "houndoom-mega",
+      "display_name": "Mega Houndoom"
+    },
+    {
+      "species_identifier": "kangaskhan",
+      "species_name": "Kangaskhan",
+      "pokemon_identifier": "kangaskhan-mega",
+      "display_name": "Mega Kangaskhan"
+    },
+    {
+      "species_identifier": "latias",
+      "species_name": "Latias",
+      "pokemon_identifier": "latias-mega",
+      "display_name": "Mega Latias"
+    },
+    {
+      "species_identifier": "latios",
+      "species_name": "Latios",
+      "pokemon_identifier": "latios-mega",
+      "display_name": "Mega Latios"
+    },
+    {
+      "species_identifier": "lopunny",
+      "species_name": "Lopunny",
+      "pokemon_identifier": "lopunny-mega",
+      "display_name": "Mega Lopunny"
+    },
+    {
+      "species_identifier": "lucario",
+      "species_name": "Lucario",
+      "pokemon_identifier": "lucario-mega",
+      "display_name": "Mega Lucario"
+    },
+    {
+      "species_identifier": "lucario",
+      "species_name": "Lucario",
+      "pokemon_identifier": "lucario-mega-z",
+      "display_name": "Mega Lucario Z"
+    },
+    {
+      "species_identifier": "magearna",
+      "species_name": "Magearna",
+      "pokemon_identifier": "magearna-mega",
+      "display_name": "Mega Magearna"
+    },
+    {
+      "species_identifier": "magearna",
+      "species_name": "Magearna",
+      "pokemon_identifier": "magearna-original-mega",
+      "display_name": "Mega Original Magearna"
+    },
+    {
+      "species_identifier": "malamar",
+      "species_name": "Malamar",
+      "pokemon_identifier": "malamar-mega",
+      "display_name": "Mega Malamar"
+    },
+    {
+      "species_identifier": "manectric",
+      "species_name": "Manectric",
+      "pokemon_identifier": "manectric-mega",
+      "display_name": "Mega Manectric"
+    },
+    {
+      "species_identifier": "mawile",
+      "species_name": "Mawile",
+      "pokemon_identifier": "mawile-mega",
+      "display_name": "Mega Mawile"
+    },
+    {
+      "species_identifier": "medicham",
+      "species_name": "Medicham",
+      "pokemon_identifier": "medicham-mega",
+      "display_name": "Mega Medicham"
+    },
+    {
+      "species_identifier": "meganium",
+      "species_name": "Meganium",
+      "pokemon_identifier": "meganium-mega",
+      "display_name": "Mega Meganium"
+    },
+    {
+      "species_identifier": "meowstic-male",
+      "species_name": "Meowstic",
+      "pokemon_identifier": "meowstic-male-mega",
+      "display_name": "Mega Meowstic"
+    },
+    {
+      "species_identifier": "meowstic-male",
+      "species_name": "Meowstic",
+      "pokemon_identifier": "meowstic-female-mega",
+      "display_name": "Mega Meowstic"
+    },
+    {
+      "species_identifier": "metagross",
+      "species_name": "Metagross",
+      "pokemon_identifier": "metagross-mega",
+      "display_name": "Mega Metagross"
+    },
+    {
+      "species_identifier": "mewtwo",
+      "species_name": "Mewtwo",
+      "pokemon_identifier": "mewtwo-mega-x",
+      "display_name": "Mega Mewtwo X"
+    },
+    {
+      "species_identifier": "mewtwo",
+      "species_name": "Mewtwo",
+      "pokemon_identifier": "mewtwo-mega-y",
+      "display_name": "Mega Mewtwo Y"
+    },
+    {
+      "species_identifier": "pidgeot",
+      "species_name": "Pidgeot",
+      "pokemon_identifier": "pidgeot-mega",
+      "display_name": "Mega Pidgeot"
+    },
+    {
+      "species_identifier": "pinsir",
+      "species_name": "Pinsir",
+      "pokemon_identifier": "pinsir-mega",
+      "display_name": "Mega Pinsir"
+    },
+    {
+      "species_identifier": "pyroar-male",
+      "species_name": "Pyroar",
+      "pokemon_identifier": "pyroar-mega",
+      "display_name": "Mega Pyroar"
+    },
+    {
+      "species_identifier": "raichu",
+      "species_name": "Raichu",
+      "pokemon_identifier": "raichu-mega-x",
+      "display_name": "Mega Raichu X"
+    },
+    {
+      "species_identifier": "raichu",
+      "species_name": "Raichu",
+      "pokemon_identifier": "raichu-mega-y",
+      "display_name": "Mega Raichu Y"
+    },
+    {
+      "species_identifier": "rayquaza",
+      "species_name": "Rayquaza",
+      "pokemon_identifier": "rayquaza-mega",
+      "display_name": "Mega Rayquaza"
+    },
+    {
+      "species_identifier": "sableye",
+      "species_name": "Sableye",
+      "pokemon_identifier": "sableye-mega",
+      "display_name": "Mega Sableye"
+    },
+    {
+      "species_identifier": "salamence",
+      "species_name": "Salamence",
+      "pokemon_identifier": "salamence-mega",
+      "display_name": "Mega Salamence"
+    },
+    {
+      "species_identifier": "sceptile",
+      "species_name": "Sceptile",
+      "pokemon_identifier": "sceptile-mega",
+      "display_name": "Mega Sceptile"
+    },
+    {
+      "species_identifier": "scizor",
+      "species_name": "Scizor",
+      "pokemon_identifier": "scizor-mega",
+      "display_name": "Mega Scizor"
+    },
+    {
+      "species_identifier": "scolipede",
+      "species_name": "Scolipede",
+      "pokemon_identifier": "scolipede-mega",
+      "display_name": "Mega Scolipede"
+    },
+    {
+      "species_identifier": "scovillain",
+      "species_name": "Scovillain",
+      "pokemon_identifier": "scovillain-mega",
+      "display_name": "Mega Scovillain"
+    },
+    {
+      "species_identifier": "scrafty",
+      "species_name": "Scrafty",
+      "pokemon_identifier": "scrafty-mega",
+      "display_name": "Mega Scrafty"
+    },
+    {
+      "species_identifier": "sharpedo",
+      "species_name": "Sharpedo",
+      "pokemon_identifier": "sharpedo-mega",
+      "display_name": "Mega Sharpedo"
+    },
+    {
+      "species_identifier": "skarmory",
+      "species_name": "Skarmory",
+      "pokemon_identifier": "skarmory-mega",
+      "display_name": "Mega Skarmory"
+    },
+    {
+      "species_identifier": "slowbro",
+      "species_name": "Slowbro",
+      "pokemon_identifier": "slowbro-mega",
+      "display_name": "Mega Slowbro"
+    },
+    {
+      "species_identifier": "staraptor",
+      "species_name": "Staraptor",
+      "pokemon_identifier": "staraptor-mega",
+      "display_name": "Mega Staraptor"
+    },
+    {
+      "species_identifier": "starmie",
+      "species_name": "Starmie",
+      "pokemon_identifier": "starmie-mega",
+      "display_name": "Mega Starmie"
+    },
+    {
+      "species_identifier": "steelix",
+      "species_name": "Steelix",
+      "pokemon_identifier": "steelix-mega",
+      "display_name": "Mega Steelix"
+    },
+    {
+      "species_identifier": "swampert",
+      "species_name": "Swampert",
+      "pokemon_identifier": "swampert-mega",
+      "display_name": "Mega Swampert"
+    },
+    {
+      "species_identifier": "tatsugiri-curly",
+      "species_name": "Tatsugiri",
+      "pokemon_identifier": "tatsugiri-curly-mega",
+      "display_name": "Mega Curly Tatsugiri"
+    },
+    {
+      "species_identifier": "tatsugiri-curly",
+      "species_name": "Tatsugiri",
+      "pokemon_identifier": "tatsugiri-droopy-mega",
+      "display_name": "Mega Droopy Tatsugiri"
+    },
+    {
+      "species_identifier": "tatsugiri-curly",
+      "species_name": "Tatsugiri",
+      "pokemon_identifier": "tatsugiri-stretchy-mega",
+      "display_name": "Mega Stretchy Tatsugiri"
+    },
+    {
+      "species_identifier": "tyranitar",
+      "species_name": "Tyranitar",
+      "pokemon_identifier": "tyranitar-mega",
+      "display_name": "Mega Tyranitar"
+    },
+    {
+      "species_identifier": "venusaur",
+      "species_name": "Venusaur",
+      "pokemon_identifier": "venusaur-mega",
+      "display_name": "Mega Venusaur"
+    },
+    {
+      "species_identifier": "victreebel",
+      "species_name": "Victreebel",
+      "pokemon_identifier": "victreebel-mega",
+      "display_name": "Mega Victreebel"
+    },
+    {
+      "species_identifier": "zeraora",
+      "species_name": "Zeraora",
+      "pokemon_identifier": "zeraora-mega",
+      "display_name": "Mega Zeraora"
+    },
+    {
+      "species_identifier": "zygarde-50",
+      "species_name": "Zygarde",
+      "pokemon_identifier": "zygarde-mega",
+      "display_name": "Mega Zygarde"
+    }
+  ],
+  "gigantamax_forms": [
+    {
+      "species_identifier": "alcremie",
+      "species_name": "Alcremie",
+      "pokemon_identifier": "alcremie-gmax",
+      "display_name": "Gigantamax Alcremie"
+    },
+    {
+      "species_identifier": "appletun",
+      "species_name": "Appletun",
+      "pokemon_identifier": "appletun-gmax",
+      "display_name": "Gigantamax Appletun"
+    },
+    {
+      "species_identifier": "blastoise",
+      "species_name": "Blastoise",
+      "pokemon_identifier": "blastoise-gmax",
+      "display_name": "Gigantamax Blastoise"
+    },
+    {
+      "species_identifier": "butterfree",
+      "species_name": "Butterfree",
+      "pokemon_identifier": "butterfree-gmax",
+      "display_name": "Gigantamax Butterfree"
+    },
+    {
+      "species_identifier": "centiskorch",
+      "species_name": "Centiskorch",
+      "pokemon_identifier": "centiskorch-gmax",
+      "display_name": "Gigantamax Centiskorch"
+    },
+    {
+      "species_identifier": "charizard",
+      "species_name": "Charizard",
+      "pokemon_identifier": "charizard-gmax",
+      "display_name": "Gigantamax Charizard"
+    },
+    {
+      "species_identifier": "cinderace",
+      "species_name": "Cinderace",
+      "pokemon_identifier": "cinderace-gmax",
+      "display_name": "Gigantamax Cinderace"
+    },
+    {
+      "species_identifier": "coalossal",
+      "species_name": "Coalossal",
+      "pokemon_identifier": "coalossal-gmax",
+      "display_name": "Gigantamax Coalossal"
+    },
+    {
+      "species_identifier": "copperajah",
+      "species_name": "Copperajah",
+      "pokemon_identifier": "copperajah-gmax",
+      "display_name": "Gigantamax Copperajah"
+    },
+    {
+      "species_identifier": "corviknight",
+      "species_name": "Corviknight",
+      "pokemon_identifier": "corviknight-gmax",
+      "display_name": "Gigantamax Corviknight"
+    },
+    {
+      "species_identifier": "drednaw",
+      "species_name": "Drednaw",
+      "pokemon_identifier": "drednaw-gmax",
+      "display_name": "Gigantamax Drednaw"
+    },
+    {
+      "species_identifier": "duraludon",
+      "species_name": "Duraludon",
+      "pokemon_identifier": "duraludon-gmax",
+      "display_name": "Gigantamax Duraludon"
+    },
+    {
+      "species_identifier": "eevee",
+      "species_name": "Eevee",
+      "pokemon_identifier": "eevee-gmax",
+      "display_name": "Gigantamax Eevee"
+    },
+    {
+      "species_identifier": "flapple",
+      "species_name": "Flapple",
+      "pokemon_identifier": "flapple-gmax",
+      "display_name": "Gigantamax Flapple"
+    },
+    {
+      "species_identifier": "garbodor",
+      "species_name": "Garbodor",
+      "pokemon_identifier": "garbodor-gmax",
+      "display_name": "Gigantamax Garbodor"
+    },
+    {
+      "species_identifier": "gengar",
+      "species_name": "Gengar",
+      "pokemon_identifier": "gengar-gmax",
+      "display_name": "Gigantamax Gengar"
+    },
+    {
+      "species_identifier": "grimmsnarl",
+      "species_name": "Grimmsnarl",
+      "pokemon_identifier": "grimmsnarl-gmax",
+      "display_name": "Gigantamax Grimmsnarl"
+    },
+    {
+      "species_identifier": "hatterene",
+      "species_name": "Hatterene",
+      "pokemon_identifier": "hatterene-gmax",
+      "display_name": "Gigantamax Hatterene"
+    },
+    {
+      "species_identifier": "inteleon",
+      "species_name": "Inteleon",
+      "pokemon_identifier": "inteleon-gmax",
+      "display_name": "Gigantamax Inteleon"
+    },
+    {
+      "species_identifier": "kingler",
+      "species_name": "Kingler",
+      "pokemon_identifier": "kingler-gmax",
+      "display_name": "Gigantamax Kingler"
+    },
+    {
+      "species_identifier": "lapras",
+      "species_name": "Lapras",
+      "pokemon_identifier": "lapras-gmax",
+      "display_name": "Gigantamax Lapras"
+    },
+    {
+      "species_identifier": "machamp",
+      "species_name": "Machamp",
+      "pokemon_identifier": "machamp-gmax",
+      "display_name": "Gigantamax Machamp"
+    },
+    {
+      "species_identifier": "melmetal",
+      "species_name": "Melmetal",
+      "pokemon_identifier": "melmetal-gmax",
+      "display_name": "Gigantamax Melmetal"
+    },
+    {
+      "species_identifier": "meowth",
+      "species_name": "Meowth",
+      "pokemon_identifier": "meowth-gmax",
+      "display_name": "Gigantamax Meowth"
+    },
+    {
+      "species_identifier": "orbeetle",
+      "species_name": "Orbeetle",
+      "pokemon_identifier": "orbeetle-gmax",
+      "display_name": "Gigantamax Orbeetle"
+    },
+    {
+      "species_identifier": "pikachu",
+      "species_name": "Pikachu",
+      "pokemon_identifier": "pikachu-gmax",
+      "display_name": "Gigantamax Pikachu"
+    },
+    {
+      "species_identifier": "rillaboom",
+      "species_name": "Rillaboom",
+      "pokemon_identifier": "rillaboom-gmax",
+      "display_name": "Gigantamax Rillaboom"
+    },
+    {
+      "species_identifier": "sandaconda",
+      "species_name": "Sandaconda",
+      "pokemon_identifier": "sandaconda-gmax",
+      "display_name": "Gigantamax Sandaconda"
+    },
+    {
+      "species_identifier": "snorlax",
+      "species_name": "Snorlax",
+      "pokemon_identifier": "snorlax-gmax",
+      "display_name": "Gigantamax Snorlax"
+    },
+    {
+      "species_identifier": "toxtricity-amped",
+      "species_name": "Toxtricity",
+      "pokemon_identifier": "toxtricity-amped-gmax",
+      "display_name": "Gigantamax Amped Toxtricity"
+    },
+    {
+      "species_identifier": "toxtricity-amped",
+      "species_name": "Toxtricity",
+      "pokemon_identifier": "toxtricity-low-key-gmax",
+      "display_name": "Gigantamax Low Key Toxtricity"
+    },
+    {
+      "species_identifier": "urshifu-single-strike",
+      "species_name": "Urshifu",
+      "pokemon_identifier": "urshifu-rapid-strike-gmax",
+      "display_name": "Gigantamax Rapid Strike Urshifu"
+    },
+    {
+      "species_identifier": "urshifu-single-strike",
+      "species_name": "Urshifu",
+      "pokemon_identifier": "urshifu-single-strike-gmax",
+      "display_name": "Gigantamax Single Strike Urshifu"
+    },
+    {
+      "species_identifier": "venusaur",
+      "species_name": "Venusaur",
+      "pokemon_identifier": "venusaur-gmax",
+      "display_name": "Gigantamax Venusaur"
+    }
+  ]
+}

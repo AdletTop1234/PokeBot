@@ -1,14 +1,22 @@
 import logging
+from typing import Literal
 
 from aiogram import Bot, F, Router, types
 from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command
 from aiogram.types import BufferedInputFile, InputMediaPhoto
 
-from pokebot.bot.keyboards import main_menu, pokemon_keyboard
-from pokebot.bot.presentation import build_pokemon_caption
+from pokebot.bot.keyboards import (
+    main_menu,
+    pokemon_keyboard,
+    special_species_keyboard,
+)
+from pokebot.bot.presentation import (
+    build_pokemon_caption,
+    build_special_species_page,
+)
 from pokebot.models import Pokemon
-from pokebot.services import PokemonService, PokemonServiceError
+from pokebot.services import PokemonService, PokemonServiceError, SpeciesPage
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +39,22 @@ def create_router(service: PokemonService, bot: Bot, max_pokemon_id: int) -> Rou
             parse_mode="Markdown",
             reply_markup=pokemon_keyboard(
                 pokemon.id, bool(pokemon.audio_url), max_pokemon_id
+            ),
+        )
+
+    def get_species_page(category: Literal["mega", "gmax"], page: int) -> SpeciesPage:
+        if category == "mega":
+            return service.list_mega_species(page)
+        return service.list_gigantamax_species(page)
+
+    async def send_special_species_page(
+        message: types.Message, category: str, page_number: int = 0
+    ) -> None:
+        page = get_species_page(category, page_number)
+        await message.answer(
+            build_special_species_page(category, page),
+            reply_markup=special_species_keyboard(
+                category, page.page, page.page_count
             ),
         )
 
@@ -68,6 +92,14 @@ def create_router(service: PokemonService, bot: Bot, max_pokemon_id: int) -> Rou
             parse_mode="Markdown",
         )
 
+    @router.message(F.text == "✨ Mega Evolution")
+    async def mega_evolution_list(message: types.Message) -> None:
+        await send_special_species_page(message, "mega")
+
+    @router.message(F.text == "🌀 Gigantamax")
+    async def gigantamax_list(message: types.Message) -> None:
+        await send_special_species_page(message, "gmax")
+
     @router.message(F.text)
     async def search_pokemon(message: types.Message) -> None:
         try:
@@ -102,6 +134,18 @@ def create_router(service: PokemonService, bot: Bot, max_pokemon_id: int) -> Rou
         except PokemonServiceError:
             logger.exception("Could not navigate to Pokémon %s.", target_id)
             await callback.answer("❌ Ошибка получения данных.", show_alert=True)
+
+    @router.callback_query(F.data.regexp(r"^forms:(mega|gmax):\d+$"))
+    async def navigate_special_species(callback: types.CallbackQuery) -> None:
+        _, category, page_value = callback.data.split(":", maxsplit=2)
+        page = get_species_page(category, int(page_value))
+        await callback.message.edit_text(
+            build_special_species_page(category, page),
+            reply_markup=special_species_keyboard(
+                category, page.page, page.page_count
+            ),
+        )
+        await callback.answer()
 
     @router.callback_query(F.data.regexp(r"^cry:\d+$"))
     async def send_pokemon_cry(callback: types.CallbackQuery) -> None:

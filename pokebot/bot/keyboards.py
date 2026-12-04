@@ -11,6 +11,8 @@ def main_menu() -> ReplyKeyboardMarkup:
         keyboard=[
             [KeyboardButton(text="🎲 Случайный покемон")],
             [KeyboardButton(text="🔍 Как пользоваться ботом?")],
+            [KeyboardButton(text="✨ Mega Evolution")],
+            [KeyboardButton(text="🌀 Gigantamax")],
         ],
         resize_keyboard=True,
         persistent=True,
@@ -41,3 +43,24 @@ def pokemon_keyboard(
         ]
     )
     return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def special_species_keyboard(
+    category: str, page: int, page_count: int
+) -> InlineKeyboardMarkup | None:
+    buttons = []
+    if page > 0:
+        buttons.append(
+            InlineKeyboardButton(
+                text="⬅️ Назад", callback_data=f"forms:{category}:{page - 1}"
+            )
+        )
+    if page + 1 < page_count:
+        buttons.append(
+            InlineKeyboardButton(
+                text="Вперёд ➡️", callback_data=f"forms:{category}:{page + 1}"
+            )
+        )
+    if not buttons:
+        return None
+    return InlineKeyboardMarkup(inline_keyboard=[buttons])

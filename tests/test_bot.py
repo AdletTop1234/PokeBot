@@ -8,6 +8,7 @@ from pokebot.bot.handlers import create_router
 from pokebot.bot.keyboards import main_menu, pokemon_keyboard
 from pokebot.bot.presentation import build_pokemon_caption
 from pokebot.config import Settings
+from pokebot.models import SpecialFormsCatalog
 
 
 class UnusedService:
@@ -67,6 +68,8 @@ def test_main_menu_and_pokemon_caption(pokemon):
     caption = build_pokemon_caption(pokemon)
 
     assert menu.keyboard[0][0].text == "🎲 Случайный покемон"
+    assert menu.keyboard[2][0].text == "✨ Mega Evolution"
+    assert menu.keyboard[3][0].text == "🌀 Gigantamax"
     assert "PIKACHU" in caption
     assert "Electric" in caption
     assert "Рост" in caption and "Вес" in caption
@@ -77,8 +80,8 @@ def test_router_registers_message_and_callback_handlers():
     bot = Bot(token="123456:TEST_TOKEN")
     try:
         router = create_router(UnusedService(), bot, max_pokemon_id=1025)
-        assert len(router.message.handlers) == 5
-        assert len(router.callback_query.handlers) == 2
+        assert len(router.message.handlers) == 7
+        assert len(router.callback_query.handlers) == 3
     finally:
         import asyncio
 
@@ -93,6 +96,10 @@ def test_application_wires_components_and_closes_bot_session():
 
     with (
         patch("pokebot.bot.app.Settings.load", return_value=settings),
+        patch(
+            "pokebot.bot.app.SpecialFormsCatalog.from_json",
+            return_value=SpecialFormsCatalog(),
+        ),
         patch("pokebot.bot.app.Bot", return_value=bot),
         patch("pokebot.bot.app.PokeApiClient", return_value=api),
         patch("pokebot.bot.app.Dispatcher", return_value=dispatcher),

@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 from typing import Any
 
+from pokebot.models.special_forms import GigantamaxPokemon, MegaPokemon
+
 
 @dataclass(frozen=True)
 class EvolutionStage:
@@ -12,6 +14,7 @@ class EvolutionStage:
 class Pokemon:
     id: int
     name: str
+    species_identifier: str
     image_url: str | None
     is_legendary: bool
     habitat: str
@@ -22,6 +25,8 @@ class Pokemon:
     weight: float
     abilities: list[str]
     audio_url: str | None
+    mega_forms: list[MegaPokemon] = field(default_factory=list)
+    gigantamax_forms: list[GigantamaxPokemon] = field(default_factory=list)
 
     @classmethod
     def from_api_data(
@@ -31,6 +36,12 @@ class Pokemon:
         evolution_chain: list[EvolutionStage],
     ) -> "Pokemon":
         habitat = species_data.get("habitat")
+        pokemon_species = basic_data.get("species")
+        species_identifier = (
+            pokemon_species.get("name")
+            if isinstance(pokemon_species, dict)
+            else None
+        ) or basic_data["name"]
         description = next(
             (
                 " ".join(
@@ -53,6 +64,7 @@ class Pokemon:
         pokemon = pokemon_type(
             id=basic_data["id"],
             name=basic_data["name"].upper(),
+            species_identifier=species_identifier,
             image_url=(
                 basic_data.get("sprites", {})
                 .get("other", {})

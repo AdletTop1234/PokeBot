@@ -19,5 +19,8 @@ dev = ["pytest>=8.0,<9.0"]
 [tool.setuptools.packages.find]
 include = ["pokebot*"]
 
+[tool.setuptools.package-data]
+pokebot = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

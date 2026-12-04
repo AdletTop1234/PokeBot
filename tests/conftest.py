@@ -11,7 +11,10 @@ def basic_data():
         "sprites": {
             "other": {"official-artwork": {"front_default": "https://img/pikachu.png"}}
         },
-        "species": {"url": "https://pokeapi.test/api/v2/pokemon-species/25"},
+        "species": {
+            "name": "pikachu",
+            "url": "https://pokeapi.test/api/v2/pokemon-species/25",
+        },
         "types": [{"type": {"name": "electric"}}],
         "height": 4,
         "weight": 60,

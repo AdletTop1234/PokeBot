@@ -4,6 +4,7 @@ from pokebot.models import EvolutionStage, LegendaryPokemon, Pokemon
 def test_pokemon_parses_api_fields(pokemon):
     assert pokemon.id == 25
     assert pokemon.name == "PIKACHU"
+    assert pokemon.species_identifier == "pikachu"
     assert pokemon.image_url == "https://img/pikachu.png"
     assert pokemon.types == ["Electric"]
     assert pokemon.height == 0.4

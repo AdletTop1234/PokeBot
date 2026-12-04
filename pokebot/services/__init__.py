@@ -1,3 +1,7 @@
-from pokebot.services.pokemon_service import PokemonService, PokemonServiceError
+from pokebot.services.pokemon_service import (
+    PokemonService,
+    PokemonServiceError,
+    SpeciesPage,
+)
 
-__all__ = ["PokemonService", "PokemonServiceError"]
+__all__ = ["PokemonService", "PokemonServiceError", "SpeciesPage"]
