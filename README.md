@@ -1,4 +1,13 @@
-# PokéBot
+# PokeBot
+
+Copyright (c) 2026 Adilet Zhakubay. All rights reserved.
+
+This project is proprietary software.
+No permission is granted to copy, modify, distribute,
+or use this software without prior written permission
+from the author.
+
+---
 
 A Telegram Pokédex bot built with Python, aiogram and PokéAPI. Users can search
 for Pokémon by English name or Pokédex ID, browse previous/next entries, see
